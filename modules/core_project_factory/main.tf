@@ -314,6 +314,15 @@ resource "google_storage_bucket" "project_bucket" {
   versioning {
     enabled = var.bucket_versioning
   }
+
+  lifecycle_rule {
+    action {
+      type = "Delete"
+    }
+    condition {
+      num_newer_versions = 65
+    }
+  }
 }
 
 /***********************************************
